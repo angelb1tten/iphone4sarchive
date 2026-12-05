@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>My iPhone 4s Gallery</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1 class="title">My <b>Iphone 4s</b> Gallery</h1>
+
+    <div class="stage">
+      <img class="water" src="assets/water.webp" alt="" aria-hidden="true">
+
+      <div class="phone" id="phone">
+        <img class="phone-body" src="assets/iphone-4s.png" alt="iPhone 4s" draggable="false">
+
+        <div class="screen" id="screen">
+          <!-- Everything inside .ios is laid out at the real iPhone 4s size (320×480) and scaled to fit -->
+          <div class="ios" id="ios">
+
+            <!-- Status bar -->
+            <div class="statusbar" id="statusbar" title="Tap for options">
+              <span class="sb-left"><span id="owner"></span>
+                <svg class="wifi" viewBox="0 0 16 12" aria-hidden="true"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.9 7.3a5.8 5.8 0 0 1 8.2 0l1.5-1.5a8 8 0 0 0-11.2 0zM.7 4.1a10.3 10.3 0 0 1 14.6 0L16.8 2.6a12.4 12.4 0 0 0-17.6 0z" fill="#fff"/></svg>
+              </span>
+              <span class="sb-time" id="sbTime"></span>
+              <span class="sb-right">
+                <span class="batt-pct" id="battPct"></span>
+                <span class="battery" id="battery"><span class="batt-fill" id="battFill"></span><svg class="bolt" viewBox="0 0 10 14" aria-hidden="true"><path d="M6 0 0 8h4l-1 6 6-8H5z" fill="#fff"/></svg></span>
+              </span>
+            </div>
+
+            <!-- 1. Lock screen -->
+            <section class="lock" id="lock">
+              <div class="lock-top">
+                <div class="big-clock" id="bigClock">3:32</div>
+                <div class="lock-date" id="lockDate"></div>
+              </div>
+              <div class="lock-bottom">
+                <div class="track" id="track">
+                  <span class="shimmer">slide to unlock</span>
+                  <button class="knob" id="knob" aria-label="Slide to unlock">
+                    <svg viewBox="0 0 30 22" aria-hidden="true"><path d="M2 8h15V2l11 9-11 9v-6H2z" fill="#8a8a8a"/></svg>
+                  </button>
+                </div>
+                <button class="lock-camera" id="lockCamera" aria-label="Camera">
+                  <i></i>
+                  <svg viewBox="0 0 26 20" aria-hidden="true"><path d="M8 2h10l2 3h4a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h4z" fill="#fff"/><circle cx="13" cy="12" r="5.2" fill="#2a2a2a"/><circle cx="13" cy="12" r="3.4" fill="#fff"/></svg>
+                  <i></i>
+                </button>
+              </div>
+            </section>
+
+            <!-- 2–4. Photos app -->
+            <section class="app" id="app" hidden>
+
+              <!-- Root: albums list / photo stream, with tab bar -->
+              <div class="view active" id="rootView">
+                <div class="pane" id="albumsPane">
+                  <header class="navbar">
+                    <button class="nb-btn plus" id="plusBtn" aria-label="Contact">+</button>
+                    <h2>Albums</h2>
+                    <button class="nb-btn" id="editBtn">Edit</button>
+                  </header>
+                  <ul class="album-list scroll" id="albumList"></ul>
+                </div>
+                <div class="pane" id="streamPane" hidden>
+                  <header class="navbar"><h2>Photo Stream</h2></header>
+                  <div class="grid scroll" id="streamGrid"></div>
+                </div>
+                <nav class="tabbar">
+                  <button class="tab on" data-tab="albums">
+                    <svg viewBox="0 0 30 30" aria-hidden="true"><rect x="7" y="3" width="17" height="21" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4" y="7" width="17" height="21" rx="2" fill="currentColor" opacity=".35"/><rect x="4" y="7" width="17" height="21" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="8" y="12" width="9" height="11" fill="currentColor"/></svg>
+                    Albums
+                  </button>
+                  <button class="tab" data-tab="stream">
+                    <svg viewBox="0 0 34 30" aria-hidden="true"><path d="M9 25a6.5 6.5 0 0 1-.6-13A9 9 0 0 1 26 11.5 6.8 6.8 0 0 1 26 25z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                    Photo Stream
+                  </button>
+                </nav>
+              </div>
+
+              <!-- Album contents -->
+              <div class="view right" id="gridView">
+                <header class="navbar">
+                  <button class="back" id="gridBack">Albums</button>
+                  <h2 id="gridTitle"></h2>
+                </header>
+                <div class="grid scroll" id="grid"></div>
+                <footer class="toolbar">
+                  <button class="tb-btn share" aria-label="Share">
+                    <svg viewBox="0 0 24 20" aria-hidden="true"><path d="M3 7v11h16v-4" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M8 13c1-5 5-7 10-7V2l6 6-6 6v-4c-4 0-7 1-10 3z" fill="#fff"/></svg>
+                  </button>
+                  <button class="tb-btn" id="gridPlay" aria-label="Slideshow">
+                    <svg viewBox="0 0 16 18" aria-hidden="true"><path d="M1 1v16l14-8z" fill="#fff"/></svg>
+                  </button>
+                  <span class="tb-btn"></span>
+                </footer>
+              </div>
+
+              <!-- Photo viewer -->
+              <div class="view right viewer" id="viewer">
+                <div class="photo-wrap" id="photoWrap"><img id="photo" alt=""></div>
+                <header class="navbar translucent">
+                  <button class="back" id="viewerBack"></button>
+                  <h2 id="viewerTitle"></h2>
+                </header>
+                <p class="caption" id="caption"></p>
+                <footer class="toolbar translucent">
+                  <button class="tb-btn share" aria-label="Share">
+                    <svg viewBox="0 0 24 20" aria-hidden="true"><path d="M3 7v11h16v-4" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M8 13c1-5 5-7 10-7V2l6 6-6 6v-4c-4 0-7 1-10 3z" fill="#fff"/></svg>
+                  </button>
+                  <button class="tb-btn" id="prevBtn" aria-label="Previous">
+                    <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M17 1v16L3 9z" fill="#fff"/></svg>
+                  </button>
+                  <button class="tb-btn" id="playBtn" aria-label="Slideshow">
+                    <svg viewBox="0 0 16 18" aria-hidden="true"><path id="playIcon" d="M1 1v16l14-8z" fill="#fff"/></svg>
+                  </button>
+                  <button class="tb-btn" id="nextBtn" aria-label="Next">
+                    <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M1 1v16l14-8z" fill="#fff"/></svg>
+                  </button>
+                  <span class="tb-btn"></span>
+                </footer>
+              </div>
+
+
+              <!-- iOS-style alert -->
+              <div class="alert-bg" id="alertBg" hidden>
+                <div class="alert">
+                  <h3 id="alertTitle"></h3>
+                  <p id="alertText"></p>
+                  <button id="alertOk">OK</button>
+                </div>
+              </div>
+            </section>
+            <!-- iOS-style action sheet (tap the status bar) -->
+            <div class="sheet-bg" id="sheetBg" hidden>
+              <div class="sheet" id="sheet">
+                <button class="sheet-btn" id="fsBtn">Full Screen</button>
+                <button class="sheet-btn red" id="lockBtn">Lock</button>
+                <button class="sheet-btn cancel" id="sheetCancel">Cancel</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Home button: goes back, or locks the phone from the Albums screen -->
+        <button class="home" id="homeBtn" aria-label="Home button"></button>
+      </div>
+    </div>
+
+    <p class="hint" id="hint">Slide the bar to unlock · press the home button to go back · tap the status bar for options</p>
+    <button class="fs-toggle" id="fsToggle" aria-label="Full screen">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      <span>Full screen</span>
+    </button>
+  </main>
+
+  <script src="photos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
