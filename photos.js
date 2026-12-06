@@ -7,6 +7,13 @@ window.GALLERY = {
   about: "Photos from my iPhone 4s.",
 
    photos: [
+    
+    { src: "photos/IMG_0029.webp", caption: ""},
+    { src: "photos/IMG_0034.webp", caption: ""},
+    { src: "photos/IMG_0078.webp", caption: ""},
+    { src: "photos/IMG_0115.webp", caption: ""},
+    { src: "photos/IMG_0321.webp", caption: ""},
+    
     {
    title: "bali '26",
     cover: "photos/bali/IMG_0343.webp",
@@ -24,6 +31,25 @@ window.GALLERY = {
     { src: "photos/bali/IMG_0473.webp", caption: "surfer girl 1" },
     { src: "photos/bali/IMG_0475.webp", caption: "surfer girl 2" },
     { src: "photos/bali/IMG_0477.webp", caption: "surfer girl 3" },
+    ],
+    },
+
+    {
+   title: "pasar santa",
+    cover: "photos/pasarsanta/IMG_0498.webp",
+      photos: [
+    { src: "photos/pasarsanta/IMG_0482.webp", caption: ""},
+    { src: "photos/pasarsanta/IMG_0486.webp", caption: ""},
+    { src: "photos/pasarsanta/IMG_0489.webp", caption: ""},
+    { src: "photos/pasarsanta/IMG_0491.webp", caption: ""},
+    { src: "photos/pasarsanta/IMG_0493.webp", caption: ""},
+    { src: "photos/pasarsanta/IMG_0495.webp", caption: ""},
+    { src: "photos/pasarsanta/IMG_0498.webp", caption: ""},
+    { src: "photos/pasarsanta/IMG_0500.webp", caption: ""},
+    { src: "photos/pasarsanta/IMG_0501.webp", caption: ""},
+    { src: "photos/pasarsanta/IMG_0504.webp", caption: ""},
+    { src: "photos/pasarsanta/IMG_0506.webp", caption: ""},
+    { src: "photos/pasarsanta/IMG_0507.webp", caption: ""},
     ],
     },
 
