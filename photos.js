@@ -27,5 +27,28 @@ window.GALLERY = {
     ],
     },
 
+{
+   title: "rexkl '26",
+    cover: "photos/rexkl/IMG_0548.webp",
+      photos: [
+    { src: "photos/rexkl/IMG_0533.webp", caption: ""},
+    { src: "photos/rexkl/IMG_0534.webp", caption: ""},
+    { src: "photos/rexkl/IMG_0536.webp", caption: ""},
+    { src: "photos/rexkl/IMG_0539.webp", caption: ""},
+    { src: "photos/rexkl/IMG_0541.webp", caption: ""},
+    { src: "photos/rexkl/IMG_0548.webp", caption: ""},
+    { src: "photos/rexkl/IMG_0550.webp", caption: ""},
+    { src: "photos/rexkl/IMG_0561.webp", caption: ""},
+    { src: "photos/rexkl/IMG_0562.webp", caption: ""},
+    { src: "photos/rexkl/IMG_0564.webp", caption: ""},
+    { src: "photos/rexkl/IMG_0565.webp", caption: ""},
+    { src: "photos/rexkl/IMG_0578.webp", caption: ""},
+    { src: "photos/rexkl/IMG_0580.webp", caption: ""},
+    { src: "photos/rexkl/IMG_0583.webp", caption: ""},
+    { src: "photos/rexkl/IMG_0595.webp", caption: ""},
+    { src: "photos/rexkl/IMG_0596.webp", caption: ""},
+    ],
+    },
+
   ],
 };
