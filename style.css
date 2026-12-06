@@ -1,5 +1,5 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { height: 100%; }
+html, body { height: 100%; overflow: hidden; } /* the page never scrolls; everything fits the window */
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 
 body {
@@ -10,10 +10,10 @@ body {
 }
 
 main {
-  min-height: 100svh;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 2.5vh;
-  padding: 4vh 0 3vh;
+  height: 100vh; height: 100dvh;     /* exactly the browser's height (dvh follows mobile toolbars) */
+  display: flex; flex-direction: column; align-items: center;
+  gap: 2vh;
+  padding: 3.5vh 0 2.5vh;
 }
 
 .title {
@@ -32,7 +32,11 @@ main {
 }
 
 /* ---------- Stage: water splash behind the phone ---------- */
-.stage { position: relative; display: flex; justify-content: center; width: 100%; }
+/* The stage takes whatever height is left between the title and the hint */
+.stage {
+  position: relative; flex: 1; min-height: 0; width: 100%;
+  display: flex; justify-content: center; align-items: center;
+}
 .water {
   position: absolute; z-index: 0;
   left: 50%; top: 50%;
@@ -44,8 +48,8 @@ main {
 /* ---------- Phone ---------- */
 .phone {
   position: relative; z-index: 1;
-  /* as tall as fits between the title and the hint */
-  width: min(92vw, 470px, calc((100svh - 190px) * 491 / 842));
+  /* fill the stage's height, unless the window is too narrow */
+  height: min(100%, calc(92vw * 842 / 491), 860px);
   aspect-ratio: 491 / 842;
   user-select: none;
 }
@@ -412,24 +416,23 @@ main {
 
 /* ---------- Full screen mode ---------- */
 body.fs { overflow: hidden; }
-body.fs main { padding: 0; gap: 0; height: 100dvh; min-height: 0; justify-content: center; }
+body.fs main { padding: 0; gap: 0; }
 body.fs .title, body.fs .hint, body.fs .fs-toggle { display: none; }
 /* Desktop / landscape: the phone zooms to the full window height */
-body.fs .phone { width: min(100vw, calc(100dvh * 491 / 842)); }
+body.fs .phone { height: min(100%, calc(100vw * 842 / 491)); }
 
 /* Portrait (phones): the iOS screen fills the whole display, no bezel */
 @media (orientation: portrait) {
-  body.fs .stage { height: 100dvh; }
   body.fs .water, body.fs .phone-body, body.fs .home { display: none; }
-  body.fs .phone { width: 100vw; height: 100dvh; aspect-ratio: auto; }
+  body.fs .phone { width: 100vw; height: 100%; aspect-ratio: auto; }
   body.fs .screen { left: 0; top: 0; width: 100%; height: 100%; }
 }
 
 /* ---------- Small screens ---------- */
 @media (max-width: 640px) {
-  main { gap: 12px; padding: 14px 0 12px; justify-content: flex-start; }
+  main { gap: 10px; padding: 14px 0 10px; }
   .title { font-size: clamp(24px, 8vw, 36px); }
-  .phone { width: min(94vw, calc((100svh - 110px) * 491 / 842)); }
+  .phone { height: min(100%, calc(96vw * 842 / 491)); }
   .water { width: 190vw; }
   .hint { font-size: 12px; }
   .fs-toggle { right: 12px; bottom: 12px; height: 36px; padding: 0 11px; }
