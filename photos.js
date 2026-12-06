@@ -9,7 +9,7 @@ window.GALLERY = {
    photos: [
     {
    title: "bali '26",
-    cover: "photos/bali/2025-04-26-1481.webp",
+    cover: "photos/bali/IMG_0343.webp",
     photos: [
     { src: "photos/bali/IMG_0333.webp", caption: "airport lights"},
     { src: "photos/bali/IMG_0343.webp", caption: "sunkissed" },
