@@ -13,6 +13,7 @@ window.GALLERY = {
     { src: "photos/IMG_0078.webp", caption: ""},
     { src: "photos/IMG_0115.webp", caption: ""},
     { src: "photos/IMG_0321.webp", caption: ""},
+    { src: "photos/IMG_0621.webp", caption: ""},
     
     {
    title: "bali '26",
@@ -73,6 +74,27 @@ window.GALLERY = {
     { src: "photos/rexkl/IMG_0583.webp", caption: ""},
     { src: "photos/rexkl/IMG_0595.webp", caption: ""},
     { src: "photos/rexkl/IMG_0596.webp", caption: ""},
+    ],
+    },
+
+  {
+   title: "loqstaq",
+    cover: "photos/loqstaq/IMG_0679.webp",
+      photos: [
+    { src: "photos/loqstaq/IMG_0638.webp", caption: ""},
+    { src: "photos/loqstaq/IMG_0646.webp", caption: ""},
+    { src: "photos/loqstaq/IMG_0647.webp", caption: ""},
+    { src: "photos/loqstaq/IMG_0649.webp", caption: ""},
+    { src: "photos/loqstaq/IMG_0651.webp", caption: ""},
+    { src: "photos/loqstaq/IMG_0657.webp", caption: ""},
+    { src: "photos/loqstaq/IMG_0661.webp", caption: ""},
+    { src: "photos/loqstaq/IMG_0671.webp", caption: ""},
+    { src: "photos/loqstaq/IMG_0675.webp", caption: ""},
+    { src: "photos/loqstaq/IMG_0679.webp", caption: ""},
+    { src: "photos/loqstaq/IMG_0682.webp", caption: ""},
+    { src: "photos/loqstaq/IMG_0684.webp", caption: ""},
+    { src: "photos/loqstaq/IMG_0688.webp", caption: ""},
+    { src: "photos/loqstaq/IMG_0689.webp", caption: ""},
     ],
     },
 
