@@ -93,7 +93,6 @@ window.GALLERY = {
     { src: "photos/loqstaq/IMG_0679.webp", caption: ""},
     { src: "photos/loqstaq/IMG_0682.webp", caption: ""},
     { src: "photos/loqstaq/IMG_0684.webp", caption: ""},
-    { src: "photos/loqstaq/IMG_0688.webp", caption: ""},
     { src: "photos/loqstaq/IMG_0689.webp", caption: ""},
     ],
     },
